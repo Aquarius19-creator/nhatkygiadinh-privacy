@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính Sách Quyền Riêng Tư & Tuyên Bố Trách Nhiệm — Nhật Ký Gia Đình & Gia Phả 5 Đời (com.giadinh.nhatky.play)</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
+      --gold: #B45309;
+      --gold-soft: #FEF3C7;
+      --emerald: #047857;
+      --emerald-soft: #D1FAE5;
+      --rose: #BE123C;
+      --rose-soft: #FFE4E6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+    .header-card h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .header-card p {
+      color: #CBD5E1;
+      font-size: 14.5px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+    }
+    .meta-item span {
+      display: block;
+      color: #94A3B8;
+      font-size: 11.5px;
+    }
+    .meta-item strong {
+      color: #F8FAFC;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .section-card h2 {
+      font-size: 18.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      color: var(--accent);
+    }
+    .section-card p, .section-card li {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .section-card ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .section-card li {
+      margin-bottom: 8px;
+    }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .callout-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+    }
+    .callout-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #FDE68A;
+    }
+    .callout-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid #FECDD3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #F1F5F9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    code {
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #0F172A;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="badge">GOOGLE PLAY OFFICIAL PRIVACY POLICY & DISCLAIMER</div>
+      <h1>🏯 Nhật Ký Gia Đình & Gia Phả 5 Đời (Family Diary & 5-Gen Genealogy)</h1>
+      <p>Chính Sách Quyền Riêng Tư, Minh Bạch Quyền Thiết Bị, An Toàn Dữ Liệu & Tuyên Bố Miễn Trừ Trách Nhiệm</p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>Tên ứng dụng / App Name</span>
+          <strong>Nhật Ký Gia Đình (Family Diary)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Mã gói / Package Name</span>
+          <strong>com.giadinh.nhatky.play</strong>
+        </div>
+        <div class="meta-item">
+          <span>Phiên bản / Version</span>
+          <strong>v12.8.0+ (Android Native)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Cập nhật lần cuối / Effective Date</span>
+          <strong>01/12/2026</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-vi" onclick="switchLang('vi')">🇻🇳 Tiếng Việt (Vietnamese)</button>
+      <button class="lang-btn" id="btn-en" onclick="switchLang('en')">🇬🇧 English (International)</button>
+    </div>
+
+    <!-- ==================== VIETNAMESE SECTION ==================== -->
+    <div id="content-vi">
+      <div class="section-card">
+        <h2>🔒 1. Cam Kết Bảo Mật & Lưu Trữ Cục Bộ (Local-First Privacy Policy)</h2>
+        <p>Ứng dụng <strong>Nhật Ký Gia Đình & Gia Phả 5 Đời</strong> (<code>com.giadinh.nhatky.play</code>) được xây dựng theo triết lý <strong>Local-First (Ưu tiên lưu trữ cục bộ 100% trên thiết bị của người dùng)</strong>:</p>
+        <ul>
+          <li><strong>Dữ liệu gia phả & hồ sơ cá nhân:</strong> Mọi thông tin bạn nhập vào ứng dụng (họ tên thành viên, ngày tháng năm sinh Âm – Dương lịch, quê quán, mối quan hệ phả hệ 5 đời, nhật ký kỷ niệm, hình ảnh và ghi âm giọng nói) chỉ được lưu trữ cục bộ trong bộ nhớ riêng tư của ứng dụng trên điện thoại của bạn.</li>
+          <li><strong>Không thu thập hay bán dữ liệu:</strong> Nhà phát triển <strong>KHÔNG</strong> vận hành máy chủ trung gian để thu thập, đọc, phân tích hay chia sẻ dữ liệu gia phả của bạn cho bất kỳ bên thứ ba nào.</li>
+          <li><strong>Mã hóa bảo mật AES-256:</strong> Ứng dụng cung cấp công cụ xuất tệp sao lưu <code>.JSON</code> được mã hóa chuẩn quân đội <strong>AES-256</strong> bằng mật khẩu riêng do chính bạn thiết lập.</li>
+        </ul>
+        <div class="callout callout-emerald">
+          ✅ <strong>Tóm tắt An toàn dữ liệu (Google Play Data Safety):</strong> Dữ liệu gia đình của bạn thuộc quyền sở hữu và kiểm soát tuyệt đối của bạn ngay trên thiết bị.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>📱 2. Minh Bạch Quyền Truy Cập Thiết Bị (Permissions Disclosure)</h2>
+        <p>Ứng dụng chỉ yêu cầu các quyền hệ thống tối thiểu khi bạn chủ động kích hoạt tính năng tương ứng:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Quyền hệ thống (Permission)</th>
+              <th>Mục đích sử dụng thực tế trong ứng dụng</th>
+              <th>Chế độ kiểm soát</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>android.permission.CAMERA</code><br>(Máy ảnh)</td>
+              <td>Chỉ sử dụng khi bạn chủ động mở mục <strong>Đồng bộ Mã QR Gia Tộc</strong> để quét mã QR nhận dữ liệu phả hệ từ điện thoại người thân. Không bao giờ tự kích hoạt hay chụp ảnh ngầm.</td>
+              <td>Tùy chọn (Cấp khi quét QR; có thể tắt bất cứ lúc nào).</td>
+            </tr>
+            <tr>
+              <td><code>android.permission.RECORD_AUDIO</code><br>(Micro thu âm)</td>
+              <td>Chỉ sử dụng khi bạn chủ động bấm nút <strong>Thu âm giọng nói kỷ niệm / lời dặn dò</strong> trong hồ sơ thành viên. Tệp âm thanh chỉ lưu cục bộ trên máy của bạn.</td>
+              <td>Tùy chọn (Cấp khi bấm thu âm).</td>
+            </tr>
+            <tr>
+              <td><code>android.permission.POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td>Sử dụng để gửi lời nhắc lịch <strong>Sinh nhật, Ngày giỗ Âm lịch hàng năm và Kỷ niệm ngày cưới</strong> trên thanh thông báo điện thoại của bạn.</td>
+              <td>Tùy chọn (Bật/tắt trong mục Cài đặt).</td>
+            </tr>
+            <tr>
+              <td><code>android.permission.INTERNET</code>, <code>AD_ID</code> &amp; <code>com.android.vending.BILLING</code></td>
+              <td>Phục vụ kết nối <strong>Google Drive cá nhân</strong> (khi bạn chủ động bấm sao lưu đám mây), xử lý gói nâng cấp <strong>Google Play Billing v8.0.0</strong> và hiển thị quảng cáo <strong>Google AdMob</strong> ở phiên bản miễn phí.</td>
+              <td>Tiêu chuẩn Google Play.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <h2>☁️ 3. Dịch Vụ Bên Thứ Ba (Google Drive, Google Play Billing & Google AdMob)</h2>
+        <h3>3.1. Sao lưu đám mây Google Drive cá nhân</h3>
+        <p>Khi bạn chủ động bấm nút <em>"Kết nối Google Drive"</em>, ứng dụng sử dụng giao thức xác thực chính thức của Google để lưu tệp dự phòng gia phả vào chính tài khoản Google Drive cá nhân của bạn. Nhà phát triển không có quyền truy cập vào tài khoản Google hay các tệp tin khác trên Drive của bạn.</p>
+        <h3>3.2. Thanh toán Google Play Billing v8.0.0</h3>
+        <p>Các gói nâng cấp trong ứng dụng (<code>nkgd_remove_ads</code>, <code>nkgd_unlock_pro</code>, <code>nkgd_vip_bundle_all</code>) là gói mua 1 lần vĩnh viễn được xử lý trực tiếp bởi Google Play Store. Ứng dụng không lưu trữ thông tin thẻ ngân hàng hay phương thức thanh toán của bạn.</p>
+        <h3>3.3. Quảng cáo Google AdMob</h3>
+        <p>Ở phiên bản miễn phí, ứng dụng sử dụng SDK chính thức của <strong>Google AdMob</strong> (hiển thị banner nhỏ dưới đáy màn hình và tùy chọn xem quảng cáo nhận thưởng mở khóa giao diện Pro 24 giờ). Google AdMob có thể sử dụng Mã nhận dạng quảng cáo (Advertising ID - <code>AD_ID</code>) của thiết bị theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>. Đặc biệt, ứng dụng tự động ẩn hoàn toàn quảng cáo vào các ngày tưởng niệm / ngày giỗ để giữ sự trang nghiêm.</p>
+      </div>
+
+      <div class="section-card">
+        <h2>🗑️ 4. Quyền Xóa Dữ Liệu & Hủy Liên Kết Tài Khoản (Data Deletion Policy)</h2>
+        <p>Tuân thủ quy định về <strong>Quyền xóa dữ liệu người dùng của Google Play</strong>, bạn có thể xóa sạch toàn bộ dữ liệu bất cứ lúc nào ngay bên trong ứng dụng:</p>
+        <ul>
+          <li><strong>Xóa trực tiếp trong ứng dụng (1 chạm):</strong> Mở ứng dụng → Chọn tab <strong>⚙️ Hệ thống</strong> → Chọn mục <strong>🛡️ Quyền riêng tư &amp; An toàn dữ liệu</strong> → Chuyển sang tab <strong>🗑️ Xóa dữ liệu</strong> → Bấm nút <strong>"Xóa Toàn Bộ Dữ Liệu Gia Phả &amp; Đặt Lại Ứng Dụng"</strong>.</li>
+          <li><strong>Hủy liên kết Google Drive:</strong> Tại cùng hộp thoại trên (hoặc trong mục Sao lưu Google Drive), bấm <strong>"Hủy liên kết / Đăng xuất"</strong> để ngắt hoàn toàn kết nối tài khoản Google Drive khỏi ứng dụng.</li>
+          <li><strong>Gỡ cài đặt ứng dụng:</strong> Vì dữ liệu được lưu cục bộ trên thiết bị, việc gỡ cài đặt ứng dụng hoặc chọn <em>Xóa dữ liệu (Clear Storage)</em> trong Cài đặt Android cũng sẽ xóa vĩnh viễn 100% dữ liệu khỏi điện thoại.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>⚖️ 5. Tuyên Bố Miễn Trừ Trách Nhiệm Toàn Diện (Comprehensive Disclaimer)</h2>
+        <h3>5.1. Miễn trừ trách nhiệm về Nội dung Văn hóa, Tử Vi, Thần Số Học & Văn Khấn</h3>
+        <p>Các tính năng <strong>Lá số Tử Vi Đông Phương, Bản đồ Thần Số Học Pythagoras, Lịch Âm – Dương Can Chi, Ngũ Hành Nạp Âm, Tra cứu Xưng hô gia tộc 3 miền và Sổ Văn Khấn Cổ Truyền</strong> được biên soạn nhằm mục đích bảo tồn nét đẹp văn hóa truyền thống Việt Nam, giáo dục cội nguồn và mang tính chất <strong>tham khảo tinh thần, giải trí lành mạnh</strong>. Các nội dung này không phải là hình thức bói toán mê tín dị đoan và không được sử dụng làm căn cứ cho bất kỳ quyết định pháp lý, tài chính, hôn nhân hay đầu tư nào.</p>
+
+        <h3>5.2. Miễn trừ trách nhiệm Y tế đối với Sổ tay Cột mốc & Sức khỏe (Medical Disclaimer)</h3>
+        <p>Tính năng <strong>Cột mốc &amp; Sức khỏe</strong> (cho phép ghi chú chiều cao, cân nặng, chỉ số BMI tham khảo, nhóm máu, huyết áp và ngày hẹn khám sức khỏe định kỳ) chỉ đơn thuần là <strong>sổ tay ghi chép cá nhân dành cho gia đình</strong>. Ứng dụng <strong>KHÔNG phải là thiết bị y tế, không phải ứng dụng chẩn đoán bệnh lý</strong>, không đưa ra lời khuyên y khoa hay phác đồ điều trị. Mọi vấn đề liên quan đến sức khỏe cần được thăm khám và tư vấn trực tiếp bởi bác sĩ hoặc cơ sở y tế có chuyên môn.</p>
+
+        <h3>5.3. Trách nhiệm Sao lưu & Bảo quản Dữ liệu Gia phả</h3>
+        <p>Vì ứng dụng ưu tiên bảo mật riêng tư bằng cách lưu trữ dữ liệu trực tiếp trên điện thoại của người dùng (không tự động tải dữ liệu gia đình lên máy chủ của nhà phát triển), người dùng có trách nhiệm chủ động sử dụng tính năng <strong>Lưu tệp dự phòng (.JSON)</strong> hoặc <strong>Đồng bộ Google Drive cá nhân</strong> trong tab <em>Hệ thống</em> trước khi đổi điện thoại, khôi phục cài đặt gốc hoặc gỡ cài đặt ứng dụng.</p>
+
+        <div class="callout callout-gold">
+          📌 Bằng việc tải xuống và sử dụng ứng dụng <strong>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</strong>, bạn xác nhận đã đọc, hiểu rõ và đồng ý với toàn bộ Chính sách Quyền riêng tư cùng các Tuyên bố miễn trừ trách nhiệm nêu trên.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH SECTION ==================== -->
+    <div id="content-en" class="hidden">
+      <div class="section-card">
+        <h2>🔒 1. Local-First Privacy Policy & Data Protection</h2>
+        <p><strong>Family Diary &amp; 5-Generation Genealogy (Nhật Ký Gia Đình)</strong> (Package ID: <code>com.giadinh.nhatky.play</code>) is designed with a strict <strong>Local-First Privacy Architecture</strong>:</p>
+        <ul>
+          <li><strong>100% On-Device Personal &amp; Family Data:</strong> All family member profiles, 5-generation genealogy trees, lunar/solar birth dates, family memories, photos, and voice recordings are stored locally in the app's private internal storage on your device.</li>
+          <li><strong>Zero External Data Harvesting:</strong> The developer does <strong>NOT</strong> operate any proprietary backend server to collect, read, harvest, or sell your personal or family data to any third party.</li>
+          <li><strong>AES-256 Encrypted Backups:</strong> You can export encrypted <code>.JSON</code> backup archives protected by your own password using industry-standard AES-256 encryption.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>📱 2. Device Permissions Disclosure</h2>
+        <ul>
+          <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used strictly when you manually open the <em>QR Family Tree Sync</em> scanner to scan a family tree QR code from another device. Never runs in the background.</li>
+          <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Used strictly when you manually tap the <em>Record Voice Memory</em> button inside a family member's profile. Audio files are saved locally on your device.</li>
+          <li><strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong> Used to deliver local reminders for family birthdays, lunar memorial anniversaries, and wedding anniversaries.</li>
+          <li><strong>Internet, Billing &amp; Advertising ID (<code>INTERNET</code>, <code>BILLING</code>, <code>AD_ID</code>):</strong> Used for optional user-initiated Google Drive personal backup, official Google Play Billing v8.0.0 one-time purchases, and Google AdMob banner/rewarded ads in the free tier.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>🗑️ 3. In-App Data Deletion & Account Unlinking Policy</h2>
+        <p>In full compliance with <strong>Google Play's User Data &amp; Account Deletion Policy</strong>, users have complete control to delete all data directly inside the application at any time:</p>
+        <ul>
+          <li><strong>In-App 1-Tap Data Deletion:</strong> Open the app → Go to the <strong>⚙️ System (Hệ thống)</strong> tab → Tap <strong>🛡️ Privacy Policy &amp; Data Safety (Quyền riêng tư &amp; An toàn dữ liệu)</strong> → Select the <strong>🗑️ Delete Data (Xóa dữ liệu)</strong> tab → Tap <strong>"Delete All Family Data &amp; Reset App"</strong>.</li>
+          <li><strong>Unlink Google Drive:</strong> In the same dialog or in the Google Drive Backup sheet, tap <strong>"Unlink / Sign Out"</strong> to immediately disconnect your Google Drive account.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>⚖️ 4. Comprehensive Disclaimers (Cultural, Astrology & Non-Medical Log)</h2>
+        <ul>
+          <li><strong>Cultural &amp; Astrology Reference Disclaimer:</strong> Eastern Horoscope (Tử Vi), Pythagorean Numerology, Lunar-Solar Calendar conversions, Vietnamese Kinship Lookup, and Traditional Prayers (Văn Khấn) are provided strictly for <strong>cultural heritage preservation, educational reference, and personal entertainment</strong>. They do not constitute professional, legal, or financial advice.</li>
+          <li><strong>Medical Disclaimer (Personal Health Notes):</strong> The <em>Milestones &amp; Health Log</em> (recording height, weight, blood type, blood pressure notes, and checkup reminders) functions strictly as a <strong>personal family notebook</strong>. This application is <strong>NOT a medical device</strong> and does not provide medical diagnosis, treatment, or clinical advice. Always consult a qualified healthcare professional for medical concerns.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play) • All Rights Reserved.
+    </div>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      const vi = document.getElementById('content-vi');
+      const en = document.getElementById('content-en');
+      const btnVi = document.getElementById('btn-vi');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'en') {
+        vi.classList.add('hidden');
+        en.classList.remove('hidden');
+        btnVi.classList.remove('active');
+        btnEn.classList.add('active');
+      } else {
+        en.classList.add('hidden');
+        vi.classList.remove('hidden');
+        btnEn.classList.remove('active');
+        btnVi.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
