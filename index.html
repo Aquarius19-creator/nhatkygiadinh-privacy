@@ -6,7 +6,7 @@
   <title>Chính Sách Quyền Riêng Tư — Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play)</title>
   <meta name="description" content="Chính sách Quyền riêng tư, Minh bạch quyền thiết bị, An toàn dữ liệu Google Drive và Tuyên bố trách nhiệm chính thức của ứng dụng Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play)." />
   <meta name="theme-color" content="#080c14" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M32 13L11 26h42L32 13zm-15 16v18m10-18v18m10-18v18m10-18v18M11 49h42' stroke='%23f5b451' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="https://craftbugvn.io.vn/assets/icon-nhatkygiadinh.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -253,15 +253,20 @@
       margin-bottom: 22px;
     }
     .app-icon {
-      width: 62px;
-      height: 62px;
+      width: 66px;
+      height: 66px;
       border-radius: 17px;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
       flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(245, 180, 81, 0.22) 0%, rgba(180, 83, 9, 0.35) 100%);
       border: 1px solid rgba(245, 180, 81, 0.45);
-      color: var(--accent);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+      background: var(--bg-elevated);
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .eyebrow {
       display: inline-flex;
@@ -554,12 +559,8 @@
     <div id="content-vi">
       <section class="hero-card">
         <div class="hero-top">
-          <div class="app-icon" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3L3 9h18l-9-6z"/>
-              <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
-              <path d="M3 19h18"/>
-            </svg>
+          <div class="app-icon">
+            <img src="https://craftbugvn.io.vn/assets/icon-nhatkygiadinh.png" alt="Logo Nhật Ký Gia Đình" width="66" height="66" />
           </div>
           <div>
             <div class="eyebrow">Chính sách Quyền riêng tư &amp; Tuyên bố Trách nhiệm</div>
@@ -706,12 +707,8 @@
     <div id="content-en" class="hidden">
       <section class="hero-card">
         <div class="hero-top">
-          <div class="app-icon" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3L3 9h18l-9-6z"/>
-              <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
-              <path d="M3 19h18"/>
-            </svg>
+          <div class="app-icon">
+            <img src="https://craftbugvn.io.vn/assets/icon-nhatkygiadinh.png" alt="Logo Nhật Ký Gia Đình" width="66" height="66" />
           </div>
           <div>
             <div class="eyebrow">Official Google Play Privacy Policy &amp; Disclaimer</div>
