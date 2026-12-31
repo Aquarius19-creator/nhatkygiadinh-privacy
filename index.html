@@ -1,387 +1,895 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chính Sách Quyền Riêng Tư &amp; Tuyên Bố Trách Nhiệm — Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play)</title>
+  <title>Chính Sách Quyền Riêng Tư — Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play)</title>
+  <meta name="description" content="Chính sách Quyền riêng tư, Minh bạch quyền thiết bị, An toàn dữ liệu Google Drive và Tuyên bố trách nhiệm chính thức của ứng dụng Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play)." />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M32 13L11 26h42L32 13zm-15 16v18m10-18v18m10-18v18m10-18v18M11 49h42' stroke='%23f5b451' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8FAFC;
-      --card: #FFFFFF;
-      --border: #E2E8F0;
-      --text: #0F172A;
-      --muted: #475569;
-      --accent: #0284C7;
-      --accent-soft: #E0F2FE;
-      --gold: #B45309;
-      --gold-soft: #FEF3C7;
-      --emerald: #047857;
-      --emerald-soft: #D1FAE5;
-      --rose: #BE123C;
-      --rose-soft: #FFE4E6;
+      --bg: #080c14;
+      --bg-elevated: #0f1623;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --surface-hover: rgba(30, 41, 59, 0.88);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(245, 180, 81, 0.36);
+      --text: #f3f6fb;
+      --text-soft: #cbd5e1;
+      --muted: #8b9bb4;
+      --accent: #f5b451;
+      --accent-soft: rgba(245, 180, 81, 0.13);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.3);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --code-bg: rgba(148, 163, 184, 0.13);
+      --th-bg: rgba(30, 41, 59, 0.75);
+      --nav-bg: rgba(8, 12, 20, 0.82);
+      --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.45);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --maxw: 980px;
     }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-elevated: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(180, 83, 9, 0.32);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --emerald-border: rgba(4, 120, 87, 0.25);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --nav-bg: rgba(246, 247, 251, 0.86);
+      --shadow-lg: 0 24px 54px -22px rgba(15, 23, 42, 0.14);
+      --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding: 24px 16px 64px;
+      line-height: 1.68;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient::before {
+      content: "";
+      position: absolute;
+      width: 660px;
+      height: 660px;
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(245, 180, 81, 0.17) 0%, rgba(245, 180, 81, 0.03) 48%, transparent 72%);
+      filter: blur(18px);
+    }
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 35%, transparent 100%);
+    }
+
     .container {
-      max-width: 900px;
+      width: 100%;
+      max-width: var(--maxw);
       margin: 0 auto;
+      padding: 0 20px;
     }
-    .header-card {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 32px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.18);
-      color: #7DD3FC;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.4px;
-    }
-    .header-card h1 {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .header-card p {
-      color: #CBD5E1;
-      font-size: 14.5px;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 13px;
-    }
-    .meta-item span {
-      display: block;
-      color: #94A3B8;
-      font-size: 11.5px;
-    }
-    .meta-item strong {
-      color: #F8FAFC;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-    .lang-switch {
+    .topbar-inner {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 20px;
-    }
-    .lang-btn {
-      padding: 9px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-    .section-card h2 {
-      font-size: 18.5px;
       font-weight: 800;
-      margin-bottom: 12px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1b2538 0%, #0f172a 100%);
+      border: 1px solid rgba(245, 180, 81, 0.38);
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .back-pill:hover {
       color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .nav-controls {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .section-card h3 {
-      font-size: 15px;
+    .lang-pill {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
       font-weight: 700;
-      margin: 14px 0 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-pill button.active {
+      background: var(--accent);
+      color: #111827;
+    }
+    html[data-theme="light"] .lang-pill button.active {
+      color: #ffffff;
+    }
+    .ctrl-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .ctrl-icon:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Hero Header Card */
+    main {
+      padding: 36px 0 56px;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(245, 180, 81, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(245, 180, 81, 0.22) 0%, rgba(180, 83, 9, 0.35) 100%);
+      border: 1px solid rgba(245, 180, 81, 0.45);
       color: var(--accent);
     }
-    .section-card p, .section-card li {
-      font-size: 14.5px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 8px;
+    }
+    .hero-card h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
       color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+    .meta-box span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .meta-box strong {
+      font-size: 0.84rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .meta-box strong.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* Quick Highlights Strip */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hl-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .hl-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sec-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .section-card h2 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .section-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 18px 0 7px;
+    }
+    .section-card p,
+    .section-card li {
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+    .section-card p + p {
+      margin-top: 10px;
     }
     .section-card ul {
       padding-left: 20px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .section-card li {
       margin-bottom: 8px;
     }
-    .callout {
-      padding: 14px 16px;
-      border-radius: 14px;
-      margin-top: 12px;
-      font-size: 13.5px;
-      font-weight: 500;
+    .section-card a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
     }
-    .callout-emerald {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid #A7F3D0;
+    .section-card a:hover {
+      text-decoration: underline;
     }
-    .callout-gold {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid #FDE68A;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      color: var(--text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      border: 1px solid var(--border);
     }
-    .callout-rose {
-      background: var(--rose-soft);
-      color: var(--rose);
-      border: 1px solid #FECDD3;
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 13.5px;
+      font-size: 0.87rem;
+      min-width: 560px;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 12px 14px;
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td {
+      border-bottom: 0;
     }
     th {
-      background: #F1F5F9;
+      background: var(--th-bg);
+      color: var(--text);
       font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td {
+      color: var(--text-soft);
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .callout-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
       color: var(--text);
     }
-    code {
-      background: #F1F5F9;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      color: #0F172A;
+    .callout-emerald strong { color: var(--emerald); }
+    .callout-gold {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
     }
-    .footer {
-      text-align: center;
+    .callout-gold strong { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 42px;
       color: var(--muted);
-      font-size: 13px;
-      margin-top: 32px;
+      font-size: 0.83rem;
     }
-    .hidden { display: none; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .highlights { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .hero-card, .section-card { padding: 20px; }
+      .hero-top { flex-direction: column; gap: 12px; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .back-pill span { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-card">
-      <div class="badge">GOOGLE PLAY OFFICIAL PRIVACY POLICY &amp; DISCLAIMER</div>
-      <h1>🏯 Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (Family Diary &amp; 5-Gen Genealogy)</h1>
-      <p>Chính Sách Quyền Riêng Tư, Minh Bạch Quyền Thiết Bị, An Toàn Dữ Liệu &amp; Tuyên Bố Miễn Trừ Trách Nhiệm</p>
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span>Tên ứng dụng / App Name</span>
-          <strong>Nhật Ký Gia Đình (Family Diary)</strong>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grid-pattern" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="https://craftbugvn.io.vn/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M18.2 7.3A7.5 7.5 0 1 0 18.2 16.7" stroke="#f5b451" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="17.5" cy="7" r="2.2" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>CraftbugVN</span>
+        </a>
+        <a class="back-pill" href="https://craftbugvn.io.vn/">← <span id="backLabel">Trang chủ</span></a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="lang-pill" role="tablist" aria-label="Language">
+          <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <div class="meta-item">
-          <span>Mã gói / Package Name</span>
-          <strong>com.giadinh.nhatky.play</strong>
-        </div>
-        <div class="meta-item">
-          <span>Phiên bản / Version</span>
-          <strong>v2.5+ (Android Native)</strong>
-        </div>
-        <div class="meta-item">
-          <span>Cập nhật lần cuối / Effective Date</span>
-          <strong>09/12/2026</strong>
-        </div>
+        <button class="ctrl-icon" id="themeToggle" type="button" aria-label="Toggle theme" title="Light / Dark">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btn-vi" onclick="switchLang('vi')">🇻🇳 Tiếng Việt (Vietnamese)</button>
-      <button class="lang-btn" id="btn-en" onclick="switchLang('en')">🇬🇧 English (International)</button>
-    </div>
-
-    <!-- ==================== VIETNAMESE SECTION ==================== -->
+  <main class="container">
+    <!-- ==================== VIETNAMESE ==================== -->
     <div id="content-vi">
-      <div class="section-card">
-        <h2>🔒 1. Cam Kết Bảo Mật &amp; Lưu Trữ Cục Bộ (Local-First Privacy Policy)</h2>
-        <p>Ứng dụng <strong>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</strong> (<code>com.giadinh.nhatky.play</code>) được xây dựng theo triết lý <strong>Local-First (Ưu tiên lưu trữ cục bộ 100% trên thiết bị của người dùng)</strong>:</p>
+      <section class="hero-card">
+        <div class="hero-top">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L3 9h18l-9-6z"/>
+              <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
+              <path d="M3 19h18"/>
+            </svg>
+          </div>
+          <div>
+            <div class="eyebrow">Chính sách Quyền riêng tư &amp; Tuyên bố Trách nhiệm</div>
+            <h1>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</h1>
+            <p class="hero-sub">Minh bạch quyền thiết bị, an toàn dữ liệu Google Drive cá nhân và quyền kiểm soát tuyệt đối của người dùng.</p>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span>Nhà phát triển</span>
+            <strong>CraftbugVN (Aquarius19 Studio)</strong>
+          </div>
+          <div class="meta-box">
+            <span>Mã gói Google Play</span>
+            <strong class="mono">com.giadinh.nhatky.play</strong>
+          </div>
+          <div class="meta-box">
+            <span>Kiến trúc lưu trữ</span>
+            <strong>100% Local-First + AES-256</strong>
+          </div>
+          <div class="meta-box">
+            <span>Cập nhật hiệu lực</span>
+            <strong>01/01/2027</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="highlights">
+        <div class="hl-item"><span class="hl-dot">✓</span> Không thu thập dữ liệu về máy chủ riêng</div>
+        <div class="hl-item"><span class="hl-dot">✓</span> Sao lưu chỉ vào Google Drive cá nhân</div>
+        <div class="hl-item"><span class="hl-dot">✓</span> Xóa sạch dữ liệu 1 chạm ngay trong ứng dụng</div>
+      </div>
+
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Cam Kết Bảo Mật &amp; Lưu Trữ Cục Bộ (Local-First)</h2>
+        </div>
+        <p>Ứng dụng <strong>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</strong> (<code>com.giadinh.nhatky.play</code>) được phát triển bởi <strong>CraftbugVN</strong> theo triết lý <strong>Local-First (Ưu tiên lưu trữ cục bộ 100% trên thiết bị của người dùng)</strong>:</p>
         <ul>
           <li><strong>Dữ liệu gia phả &amp; hồ sơ cá nhân:</strong> Mọi thông tin bạn nhập vào ứng dụng (họ tên thành viên, ngày tháng năm sinh Âm – Dương lịch, quê quán, mối quan hệ phả hệ 5 đời, nhật ký kỷ niệm, hình ảnh, video và ghi âm giọng nói) chỉ được lưu trữ cục bộ trong bộ nhớ riêng tư của ứng dụng trên điện thoại của bạn.</li>
           <li><strong>Không thu thập hay bán dữ liệu:</strong> Nhà phát triển <strong>KHÔNG</strong> vận hành máy chủ riêng để thu thập, đọc, phân tích hay chia sẻ dữ liệu gia phả của bạn cho bất kỳ bên thứ ba nào.</li>
-          <li><strong>Mã hóa đầu cuối AES-256-GCM:</strong> Cả tệp sao lưu <code>.JSON</code> xuất ra máy lẫn tính năng <strong>Đồng bộ Mã QR Gia Tộc</strong> đều sử dụng chuẩn mã hóa <strong>AES-256-GCM</strong>. Khi đồng bộ qua Mã QR, dữ liệu gia phả được mã hóa ngay trên thiết bị gửi bằng khóa bí mật ngẫu nhiên gắn trong mã QR, chỉ truyền bản mã tạm thời qua kênh trung chuyển để thiết bị người thân giải mã trực tiếp; nhà phát triển không thể đọc hoặc lưu trữ nội dung này.</li>
+          <li><strong>Mã hóa đầu cuối AES-256-GCM:</strong> Cả tệp sao lưu <code>.JSON</code> xuất ra máy lẫn tính năng <strong>Đồng bộ Mã QR Gia Tộc</strong> đều sử dụng chuẩn mã hóa <strong>AES-256-GCM</strong>. Khi đồng bộ qua Mã QR, dữ liệu gia phả được mã hóa ngay trên thiết bị gửi bằng khóa bí mật ngẫu nhiên gắn trong mã QR, chỉ truyền bản mã tạm thời để thiết bị người thân giải mã trực tiếp; nhà phát triển không thể đọc hoặc lưu trữ nội dung này.</li>
         </ul>
         <div class="callout callout-emerald">
-          ✅ <strong>Tóm tắt An toàn dữ liệu (Google Play Data Safety):</strong> Dữ liệu gia đình, hình ảnh và video của bạn thuộc quyền sở hữu và kiểm soát tuyệt đối của bạn trên thiết bị hoặc trong chính Google Drive cá nhân của bạn.
+          <strong>Tóm tắt Google Play Data Safety:</strong> Dữ liệu gia đình, hình ảnh và video của bạn thuộc quyền sở hữu và kiểm soát tuyệt đối của bạn trên thiết bị hoặc trong chính Google Drive cá nhân của bạn.
         </div>
-      </div>
+      </article>
 
-      <div class="section-card">
-        <h2>📱 2. Minh Bạch Quyền Truy Cập Thiết Bị (Permissions Disclosure)</h2>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Minh Bạch Quyền Truy Cập Thiết Bị</h2>
+        </div>
         <p>Ứng dụng chỉ yêu cầu các quyền hệ thống tối thiểu khi bạn chủ động kích hoạt tính năng tương ứng:</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Quyền hệ thống (Permission)</th>
-              <th>Mục đích sử dụng thực tế trong ứng dụng</th>
-              <th>Chế độ kiểm soát</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>android.permission.CAMERA</code><br>(Máy ảnh)</td>
-              <td>Chỉ sử dụng khi bạn chủ động mở mục <strong>Đồng bộ Mã QR Gia Tộc</strong> để quét mã QR nhận dữ liệu phả hệ đã mã hóa AES-256-GCM từ điện thoại người thân. Không bao giờ tự kích hoạt hay chụp ảnh ngầm.</td>
-              <td>Tùy chọn (Cấp khi quét QR; có thể tắt bất cứ lúc nào).</td>
-            </tr>
-            <tr>
-              <td><code>android.permission.RECORD_AUDIO</code><br>(Micro thu âm)</td>
-              <td>Chỉ sử dụng khi bạn chủ động bấm nút <strong>Thu âm giọng nói kỷ niệm / lời dặn dò</strong> trong hồ sơ thành viên. Tệp âm thanh chỉ lưu cục bộ trên máy của bạn.</td>
-              <td>Tùy chọn (Cấp khi bấm thu âm).</td>
-            </tr>
-            <tr>
-              <td><code>android.permission.POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code></td>
-              <td>Sử dụng để gửi lời nhắc lịch <strong>Sinh nhật, Ngày giỗ Âm lịch hàng năm và Kỷ niệm ngày cưới</strong> trên thanh thông báo điện thoại của bạn.</td>
-              <td>Tùy chọn (Bật/tắt trong mục Cài đặt).</td>
-            </tr>
-            <tr>
-              <td><code>android.permission.INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>AD_ID</code> &amp; <code>com.android.vending.BILLING</code></td>
-              <td>Phục vụ kết nối <strong>Google Drive cá nhân</strong> (sao lưu dữ liệu gia phả, ảnh &amp; video kèm kiểm tra trạng thái Wi-Fi), đồng bộ QR mã hóa AES-256-GCM, xử lý gói nâng cấp <strong>Google Play Billing v8.0.0</strong> và hiển thị quảng cáo <strong>Google AdMob</strong> ở phiên bản miễn phí.</td>
-              <td>Tiêu chuẩn Google Play.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quyền hệ thống</th>
+                <th>Mục đích sử dụng thực tế</th>
+                <th>Chế độ kiểm soát</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>CAMERA</code><br />(Máy ảnh)</td>
+                <td>Chỉ sử dụng khi bạn chủ động mở mục <strong>Đồng bộ Mã QR Gia Tộc</strong> để quét mã QR nhận dữ liệu phả hệ mã hóa AES-256-GCM từ điện thoại người thân. Không bao giờ chạy ngầm.</td>
+                <td>Tùy chọn (Cấp khi quét QR; tắt bất cứ lúc nào).</td>
+              </tr>
+              <tr>
+                <td><code>RECORD_AUDIO</code><br />(Micro thu âm)</td>
+                <td>Chỉ sử dụng khi bạn chủ động bấm nút <strong>Thu âm giọng nói kỷ niệm / lời dặn dò</strong> trong hồ sơ thành viên. Tệp âm thanh chỉ lưu cục bộ trên máy.</td>
+                <td>Tùy chọn (Cấp khi bấm thu âm).</td>
+              </tr>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code> &amp;<br /><code>RECEIVE_BOOT_COMPLETED</code></td>
+                <td>Gửi lời nhắc lịch <strong>Sinh nhật, Ngày giỗ Âm lịch hàng năm và Kỷ niệm ngày cưới</strong> trên thanh thông báo điện thoại của bạn.</td>
+                <td>Tùy chọn (Bật/tắt trong Cài đặt).</td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code>, <code>AD_ID</code>,<br /><code>ACCESS_NETWORK_STATE</code>,<br /><code>BILLING</code></td>
+                <td>Kết nối <strong>Google Drive cá nhân</strong> (sao lưu dữ liệu gia phả, ảnh &amp; video kèm kiểm tra Wi-Fi), đồng bộ QR mã hóa, xử lý gói nâng cấp <strong>Google Play Billing</strong> và hiển thị quảng cáo <strong>Google AdMob</strong> ở bản miễn phí.</td>
+                <td>Tiêu chuẩn Google Play.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
 
-      <div class="section-card">
-        <h2>☁️ 3. Dịch Vụ Bên Thứ Ba (Google Drive, Google Play Billing &amp; Google AdMob)</h2>
-        <h3>3.1. Sao lưu đám mây Google Drive cá nhân (Dữ liệu gia phả, Ảnh &amp; Video)</h3>
-        <p>Khi bạn chủ động bấm <em>"Kết nối Google Drive"</em> và thực hiện sao lưu hoặc khôi phục, ứng dụng sử dụng giao thức xác thực OAuth 2.0 chính thức của Google với phạm vi quyền hạn chế (<code>drive.file</code> và <code>drive.appdata</code>) để chỉ truy cập đúng tệp sao lưu gia phả, ảnh đại diện, ảnh kỷ niệm và video do chính ứng dụng tạo trong <strong>tài khoản Google Drive cá nhân của bạn</strong> (tùy chọn bật/tắt đồng bộ ảnh &amp; video và chỉ tải video qua Wi-Fi). Nhà phát triển không có quyền truy cập vào tài khoản Google hay bất kỳ tệp nào khác trên Drive của bạn.</p>
-        <p style="margin-top: 8px;">Việc sử dụng và truyền thông tin nhận được từ Google API của ứng dụng tuân thủ nghiêm ngặt <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Chính sách Dữ liệu Người dùng Dịch vụ Google API (Google API Services User Data Policy)</a>, bao gồm cả các yêu cầu về <strong>Giới hạn Sử dụng (Limited Use)</strong>.</p>
-        <h3>3.2. Thanh toán Google Play Billing v8.0.0</h3>
-        <p>Các gói nâng cấp trong ứng dụng (<code>nkgd_remove_ads</code>, <code>nkgd_unlock_pro</code>, <code>nkgd_vip_bundle_all</code>) là gói mua 1 lần vĩnh viễn được xử lý trực tiếp bởi Google Play Store. Ứng dụng không lưu trữ thông tin thẻ ngân hàng hay phương thức thanh toán của bạn.</p>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Dịch Vụ Bên Thứ Ba (Google Drive, Play Billing &amp; AdMob)</h2>
+        </div>
+        <h3>3.1. Sao lưu đám mây Google Drive cá nhân</h3>
+        <p>Khi bạn chủ động bấm <em>"Kết nối Google Drive"</em> và thực hiện sao lưu hoặc khôi phục, ứng dụng sử dụng giao thức OAuth 2.0 chính thức của Google với phạm vi quyền hạn chế (<code>drive.file</code> và <code>drive.appdata</code>) để chỉ truy cập đúng tệp sao lưu gia phả, ảnh đại diện, ảnh kỷ niệm và video do chính ứng dụng tạo trong <strong>tài khoản Google Drive cá nhân của bạn</strong>. Nhà phát triển không có quyền truy cập vào tài khoản Google hay bất kỳ tệp nào khác trên Drive của bạn.</p>
+        <p>Việc sử dụng và truyền thông tin nhận được từ Google API của ứng dụng tuân thủ nghiêm ngặt <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Chính sách Dữ liệu Người dùng Dịch vụ Google API (Google API Services User Data Policy)</a>, bao gồm đầy đủ các yêu cầu về <strong>Giới hạn Sử dụng (Limited Use)</strong>.</p>
+
+        <h3>3.2. Thanh toán Google Play Billing</h3>
+        <p>Các gói nâng cấp trong ứng dụng (<code>nkgd_remove_ads</code>, <code>nkgd_unlock_pro</code>, <code>nkgd_vip_bundle_all</code>) là gói mua 1 lần vĩnh viễn được xử lý trực tiếp bởi Google Play Store. Ứng dụng không tiếp cận hay lưu trữ thông tin thẻ ngân hàng hoặc phương thức thanh toán của bạn.</p>
+
         <h3>3.3. Quảng cáo Google AdMob</h3>
-        <p>Ở phiên bản miễn phí, ứng dụng sử dụng SDK chính thức của <strong>Google AdMob</strong> (hiển thị banner nhỏ dưới đáy màn hình và tùy chọn xem quảng cáo nhận thưởng mở khóa giao diện Pro 24 giờ). Google AdMob có thể sử dụng Mã nhận dạng quảng cáo (Advertising ID - <code>AD_ID</code>) của thiết bị theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>. Đặc biệt, ứng dụng tự động ẩn hoàn toàn quảng cáo vào các ngày tưởng niệm / ngày giỗ để giữ sự trang nghiêm.</p>
-      </div>
+        <p>Ở phiên bản miễn phí, ứng dụng sử dụng SDK chính thức của <strong>Google AdMob</strong> (hiển thị banner thích ứng dưới đáy màn hình và tùy chọn xem quảng cáo có tặng thưởng mở khóa giao diện Pro 24 giờ). Google AdMob có thể sử dụng Mã nhận dạng quảng cáo (<code>AD_ID</code>) của thiết bị theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách Quyền riêng tư của Google</a>. Ứng dụng tự động ẩn quảng cáo vào các ngày tưởng niệm / ngày giỗ để giữ sự trang nghiêm.</p>
+      </article>
 
-      <div class="section-card">
-        <h2>🗑️ 4. Quyền Xóa Dữ Liệu &amp; Hủy Liên Kết Tài Khoản (Data Deletion Policy)</h2>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2>Quyền Xóa Dữ Liệu &amp; Hủy Liên Kết Tài Khoản</h2>
+        </div>
         <p>Tuân thủ quy định về <strong>Quyền xóa dữ liệu người dùng của Google Play</strong>, bạn có thể xóa sạch toàn bộ dữ liệu bất cứ lúc nào ngay bên trong ứng dụng:</p>
         <ul>
-          <li><strong>Xóa trực tiếp trong ứng dụng (1 chạm):</strong> Mở ứng dụng → Chọn tab <strong>⚙️ Hệ thống</strong> → Chọn mục <strong>🛡️ Quyền riêng tư &amp; An toàn dữ liệu</strong> → Chuyển sang tab <strong>🗑️ Xóa dữ liệu</strong> → Bấm nút <strong>"Xóa Toàn Bộ Dữ Liệu Gia Phả &amp; Đặt Lại Ứng Dụng"</strong>.</li>
-          <li><strong>Hủy liên kết Google Drive:</strong> Tại mục <strong>Google Drive</strong> trong tab <em>Hệ thống</em> (hoặc hộp thoại Quyền riêng tư), bấm <strong>"Đăng xuất"</strong> để ngắt hoàn toàn kết nối tài khoản Google Drive khỏi ứng dụng. Bạn cũng có thể tự xóa thư mục sao lưu ngay trong Google Drive cá nhân của mình bất cứ lúc nào.</li>
-          <li><strong>Gỡ cài đặt ứng dụng:</strong> Vì dữ liệu được lưu cục bộ trên thiết bị, việc gỡ cài đặt ứng dụng hoặc chọn <em>Xóa dữ liệu (Clear Storage)</em> trong Cài đặt Android cũng sẽ xóa vĩnh viễn 100% dữ liệu khỏi điện thoại.</li>
+          <li><strong>Xóa trực tiếp trong ứng dụng (1 chạm):</strong> Mở ứng dụng → Chọn tab <strong>Hệ thống</strong> → Chọn mục <strong>Quyền riêng tư &amp; An toàn dữ liệu</strong> → Chuyển sang tab <strong>Xóa dữ liệu</strong> → Bấm nút <strong>"Xóa Toàn Bộ Dữ Liệu Gia Phả &amp; Đặt Lại Ứng Dụng"</strong>.</li>
+          <li><strong>Hủy liên kết Google Drive:</strong> Tại mục <strong>Google Drive</strong> trong tab <em>Hệ thống</em>, bấm <strong>"Đăng xuất"</strong> để ngắt hoàn toàn kết nối tài khoản Google Drive khỏi ứng dụng. Bạn cũng có thể tự xóa tệp sao lưu trong Google Drive cá nhân bất cứ lúc nào.</li>
+          <li><strong>Gỡ cài đặt ứng dụng:</strong> Vì dữ liệu được lưu cục bộ trên thiết bị, việc gỡ cài đặt ứng dụng hoặc chọn <em>Xóa bộ nhớ (Clear Storage)</em> trong Cài đặt Android sẽ xóa vĩnh viễn 100% dữ liệu khỏi điện thoại.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="section-card">
-        <h2>⚖️ 5. Tuyên Bố Miễn Trừ Trách Nhiệm Toàn Diện (Comprehensive Disclaimer)</h2>
-        <h3>5.1. Miễn trừ trách nhiệm về Nội dung Văn hóa, Tử Vi, Thần Số Học &amp; Văn Khấn</h3>
-        <p>Các tính năng <strong>Lá số Tử Vi Đông Phương, Bản đồ Thần Số Học Pythagoras, Lịch Âm – Dương Can Chi, Ngũ Hành Nạp Âm, Tra cứu Xưng hô gia tộc 3 miền và Sổ Văn Khấn Cổ Truyền</strong> được biên soạn nhằm mục đích bảo tồn nét đẹp văn hóa truyền thống Việt Nam, giáo dục cội nguồn và mang tính chất <strong>tham khảo tinh thần, giải trí lành mạnh</strong>. Các nội dung này không phải là hình thức bói toán mê tín dị đoan và không được sử dụng làm căn cứ cho bất kỳ quyết định pháp lý, tài chính, hôn nhân hay đầu tư nào.</p>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2>Tuyên Bố Miễn Trừ Trách Nhiệm &amp; Liên Hệ</h2>
+        </div>
+        <h3>5.1. Nội dung Văn hóa, Tử Vi, Thần Số Học &amp; Văn Khấn</h3>
+        <p>Các tính năng <strong>Lá số Tử Vi Đông Phương, Bản đồ Thần Số Học Pythagoras, Lịch Âm – Dương Can Chi, Ngũ Hành Nạp Âm, Tra cứu Xưng hô gia tộc 3 miền và Sổ Văn Khấn Cổ Truyền</strong> được biên soạn nhằm mục đích bảo tồn văn hóa truyền thống Việt Nam, giáo dục cội nguồn và mang tính chất <strong>tham khảo tinh thần, giải trí lành mạnh</strong>; không được sử dụng làm căn cứ cho quyết định pháp lý, tài chính hay đầu tư.</p>
 
-        <h3>5.2. Miễn trừ trách nhiệm Y tế đối với Sổ tay Cột mốc &amp; Sức khỏe (Medical Disclaimer)</h3>
-        <p>Tính năng <strong>Cột mốc &amp; Sức khỏe</strong> (cho phép ghi chú chiều cao, cân nặng, chỉ số BMI tham khảo, nhóm máu, huyết áp và ngày hẹn khám sức khỏe định kỳ) chỉ đơn thuần là <strong>sổ tay ghi chép cá nhân dành cho gia đình</strong>. Ứng dụng <strong>KHÔNG phải là thiết bị y tế, không phải ứng dụng chẩn đoán bệnh lý</strong>, không đưa ra lời khuyên y khoa hay phác đồ điều trị. Mọi vấn đề liên quan đến sức khỏe cần được thăm khám và tư vấn trực tiếp bởi bác sĩ hoặc cơ sở y tế có chuyên môn.</p>
+        <h3>5.2. Miễn trừ trách nhiệm Y tế (Sổ tay Cột mốc &amp; Sức khỏe)</h3>
+        <p>Tính năng <strong>Cột mốc &amp; Sức khỏe</strong> (ghi chú chiều cao, cân nặng, BMI tham khảo, nhóm máu, huyết áp và lịch hẹn khám) chỉ là <strong>sổ tay ghi chép cá nhân dành cho gia đình</strong>. Ứng dụng <strong>KHÔNG phải là thiết bị y tế hay công cụ chẩn đoán bệnh lý</strong>. Mọi vấn đề sức khỏe cần được bác sĩ hoặc cơ sở y tế chuyên môn thăm khám trực tiếp.</p>
 
-        <h3>5.3. Trách nhiệm Sao lưu &amp; Bảo quản Dữ liệu Gia phả</h3>
-        <p>Vì ứng dụng ưu tiên bảo mật riêng tư bằng cách lưu trữ dữ liệu trực tiếp trên điện thoại của người dùng (không tự động tải dữ liệu gia đình lên máy chủ của nhà phát triển), người dùng có trách nhiệm chủ động sử dụng tính năng <strong>Lưu tệp dự phòng (.JSON)</strong> hoặc <strong>Đồng bộ Google Drive cá nhân</strong> trong tab <em>Hệ thống</em> trước khi đổi điện thoại, khôi phục cài đặt gốc hoặc gỡ cài đặt ứng dụng.</p>
+        <h3>5.3. Trách nhiệm Chủ động Sao lưu</h3>
+        <p>Do ứng dụng lưu trữ dữ liệu trực tiếp trên điện thoại của người dùng (không tự tải lên máy chủ của nhà phát triển), người dùng vui lòng chủ động sử dụng tính năng <strong>Lưu tệp dự phòng (.JSON)</strong> hoặc <strong>Đồng bộ Google Drive cá nhân</strong> trước khi đổi máy hoặc khôi phục cài đặt gốc.</p>
 
         <div class="callout callout-gold">
-          📌 Bằng việc tải xuống và sử dụng ứng dụng <strong>Nhật Ký Gia Đình &amp; Gia Phả 5 Đời</strong>, bạn xác nhận đã đọc, hiểu rõ và đồng ý với toàn bộ Chính sách Quyền riêng tư cùng các Tuyên bố miễn trừ trách nhiệm nêu trên. Liên hệ hỗ trợ: <strong>nghiaha200@gmail.com</strong>.
+          <strong>Liên hệ Hỗ trợ &amp; Quyền riêng tư (CraftbugVN):</strong><br />
+          Email chính thức: <a href="mailto:support@craftbugvn.io.vn">support@craftbugvn.io.vn</a> &nbsp;•&nbsp;
+          Email nhà phát triển: <a href="mailto:nghiaha200@gmail.com">nghiaha200@gmail.com</a> &nbsp;•&nbsp;
+          Trang chủ: <a href="https://craftbugvn.io.vn/">craftbugvn.io.vn</a>
         </div>
-      </div>
+      </article>
     </div>
 
-    <!-- ==================== ENGLISH SECTION ==================== -->
+    <!-- ==================== ENGLISH ==================== -->
     <div id="content-en" class="hidden">
-      <div class="section-card">
-        <h2>🔒 1. Local-First Privacy Policy &amp; Data Protection</h2>
-        <p><strong>Family Diary &amp; 5-Generation Genealogy (Nhật Ký Gia Đình)</strong> (Package ID: <code>com.giadinh.nhatky.play</code>) is designed with a strict <strong>Local-First Privacy Architecture</strong>:</p>
+      <section class="hero-card">
+        <div class="hero-top">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L3 9h18l-9-6z"/>
+              <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
+              <path d="M3 19h18"/>
+            </svg>
+          </div>
+          <div>
+            <div class="eyebrow">Official Google Play Privacy Policy &amp; Disclaimer</div>
+            <h1>Family Diary &amp; 5-Gen Lineage (Nhật Ký Gia Đình)</h1>
+            <p class="hero-sub">Device permission transparency, private Google Drive data safety, and full user data control.</p>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span>Developer</span>
+            <strong>CraftbugVN (Aquarius19 Studio)</strong>
+          </div>
+          <div class="meta-box">
+            <span>Package Name</span>
+            <strong class="mono">com.giadinh.nhatky.play</strong>
+          </div>
+          <div class="meta-box">
+            <span>Storage Architecture</span>
+            <strong>100% Local-First + AES-256</strong>
+          </div>
+          <div class="meta-box">
+            <span>Effective Date</span>
+            <strong>January 1, 2027</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="highlights">
+        <div class="hl-item"><span class="hl-dot">✓</span> Zero external server data harvesting</div>
+        <div class="hl-item"><span class="hl-dot">✓</span> Restricted personal Google Drive backup</div>
+        <div class="hl-item"><span class="hl-dot">✓</span> 1-Tap complete in-app data deletion</div>
+      </div>
+
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Local-First Privacy Policy &amp; Data Protection</h2>
+        </div>
+        <p><strong>Family Diary &amp; 5-Generation Lineage (Nhật Ký Gia Đình)</strong> (Package ID: <code>com.giadinh.nhatky.play</code>), developed by <strong>CraftbugVN</strong>, is built on a strict <strong>Local-First Privacy Architecture</strong>:</p>
         <ul>
           <li><strong>100% On-Device Personal &amp; Family Data:</strong> All family member profiles, 5-generation genealogy trees, lunar/solar birth dates, family memories, photos, videos, and voice recordings are stored locally in the app's private internal storage on your device.</li>
-          <li><strong>Zero External Data Harvesting:</strong> The developer does <strong>NOT</strong> operate any proprietary backend server to collect, read, harvest, or sell your personal or family data to any third party.</li>
-          <li><strong>AES-256-GCM End-to-End Encryption:</strong> Exported <code>.JSON</code> backup archives and the optional <strong>QR Family Tree Sync</strong> feature use strong <strong>AES-256-GCM</strong> encryption. During QR pairing, family data is encrypted locally on the sender's device with a random secret key embedded in the QR code and transferred strictly as encrypted ciphertext through a temporary relay to the paired device. Neither the developer nor any intermediary can decrypt or read your family data.</li>
+          <li><strong>Zero External Data Harvesting:</strong> CraftbugVN does <strong>NOT</strong> operate any proprietary backend server to collect, read, harvest, or sell your personal or family data to any third party.</li>
+          <li><strong>AES-256-GCM End-to-End Encryption:</strong> Exported <code>.JSON</code> backup archives and the optional <strong>QR Family Tree Sync</strong> feature use strong <strong>AES-256-GCM</strong> encryption. During QR pairing, family data is encrypted locally on the sender's device with a random secret key embedded in the QR code and transferred strictly as encrypted ciphertext to the paired family device. Neither the developer nor any intermediary can decrypt or read your family records.</li>
         </ul>
-      </div>
+        <div class="callout callout-emerald">
+          <strong>Google Play Data Safety Summary:</strong> Your family tree, memories, photos, and videos remain strictly under your ownership on your device or inside your own personal Google Drive.
+        </div>
+      </article>
 
-      <div class="section-card">
-        <h2>📱 2. Device Permissions Disclosure</h2>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Device Permissions Disclosure</h2>
+        </div>
+        <p>The app requests only the minimum system permissions needed when you actively trigger the corresponding feature:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Purpose in Application</th>
+                <th>User Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>CAMERA</code></td>
+                <td>Used strictly when you manually open the <strong>QR Family Tree Sync</strong> scanner to scan an AES-256-GCM encrypted family tree QR code from another device. Never runs in the background.</td>
+                <td>Optional (Prompted on scan; revocable anytime).</td>
+              </tr>
+              <tr>
+                <td><code>RECORD_AUDIO</code></td>
+                <td>Used strictly when you manually tap <strong>Record Voice Memory</strong> inside a member profile. Audio files remain saved locally on your device.</td>
+                <td>Optional (Prompted on record).</td>
+              </tr>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code> &amp;<br /><code>RECEIVE_BOOT_COMPLETED</code></td>
+                <td>Delivers local reminders for family birthdays, annual lunar memorial anniversaries, and wedding anniversaries.</td>
+                <td>Optional (Toggleable in Settings).</td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code>, <code>AD_ID</code>,<br /><code>ACCESS_NETWORK_STATE</code>,<br /><code>BILLING</code></td>
+                <td>Used for optional user-initiated personal Google Drive backup (including Wi-Fi-only video sync checks), encrypted QR sync, official Google Play Billing one-time purchases, and Google AdMob banner/rewarded ads in the free tier.</td>
+                <td>Standard Google Play services.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Google Drive API, Google Play Billing &amp; Google AdMob</h2>
+        </div>
+        <h3>3.1. Personal Google Drive Backup &amp; Limited Use Compliance</h3>
+        <p>When you voluntarily connect your personal Google Drive account, the app uses Google's official OAuth 2.0 flow requesting only narrow app-created scopes (<code>https://www.googleapis.com/auth/drive.file</code> and <code>https://www.googleapis.com/auth/drive.appdata</code>) to back up and restore your family database, optional photos, and optional videos strictly inside <strong>your own Google Drive</strong>. The app never reads or modifies any other files on your Google Drive.</p>
+        <p>Family Diary's use and transfer to any other app of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements.</p>
+
+        <h3>3.2. Google Play Billing</h3>
+        <p>In-app lifetime upgrades (<code>nkgd_remove_ads</code>, <code>nkgd_unlock_pro</code>, <code>nkgd_vip_bundle_all</code>) are processed securely and exclusively through Google Play Store. We never access or store your credit card or payment details.</p>
+
+        <h3>3.3. Google AdMob</h3>
+        <p>In the free tier, the app uses the official <strong>Google AdMob</strong> SDK (displaying an adaptive bottom banner and optional user-initiated rewarded video ads to unlock Pro themes for 24 hours with full pre-opt-in disclosure). Google AdMob may process the device Advertising ID (<code>AD_ID</code>) in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Ads are automatically suppressed on family memorial days out of respect.</p>
+      </article>
+
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2>In-App Data Deletion &amp; Account Unlinking</h2>
+        </div>
+        <p>In full compliance with <strong>Google Play's User Data Deletion Policy</strong>, you can permanently delete all data anytime directly inside the app:</p>
         <ul>
-          <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used strictly when you manually open the <em>QR Family Tree Sync</em> scanner to scan an encrypted family tree QR code from another device. Never runs in the background.</li>
-          <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Used strictly when you manually tap the <em>Record Voice Memory</em> button inside a family member's profile. Audio files are saved locally on your device.</li>
-          <li><strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong> Used to deliver local reminders for family birthdays, lunar memorial anniversaries, and wedding anniversaries.</li>
-          <li><strong>Internet, Network State, Billing &amp; Advertising ID (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code>, <code>AD_ID</code>):</strong> Used for optional user-initiated Google Drive personal backup (including Wi-Fi-only video sync checks), encrypted QR sync, official Google Play Billing v8.0.0 one-time purchases, and Google AdMob banner/rewarded ads in the free tier.</li>
+          <li><strong>In-App 1-Tap Data Deletion:</strong> Open the app → Go to the <strong>System</strong> tab → Tap <strong>Privacy Policy &amp; Data Safety</strong> → Select the <strong>Delete Data</strong> tab → Tap <strong>"Delete All Family Data &amp; Reset App"</strong>.</li>
+          <li><strong>Unlink Google Drive:</strong> In the Google Drive sheet or Privacy dialog, tap <strong>"Sign Out"</strong> to immediately disconnect your Google Drive account. You may also delete your backup files directly inside your personal Google Drive at any time.</li>
+          <li><strong>Uninstalling the App:</strong> Because records are stored locally on-device, uninstalling the app or clearing app storage in Android Settings permanently erases 100% of local data.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="section-card">
-        <h2>☁️ 3. Google Drive API &amp; Third-Party Services</h2>
-        <p>When you voluntarily connect your personal Google Drive account, the app requests only restricted per-file/app-data scopes (<code>https://www.googleapis.com/auth/drive.file</code> and <code>https://www.googleapis.com/auth/drive.appdata</code>) to back up and restore your family database, optional photos, and optional videos strictly inside <strong>your own Google Drive</strong>. The app never accesses other files on your Drive.</p>
-        <p style="margin-top: 8px;"><strong>Google API Services User Data Policy Compliance:</strong> Family Diary's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements.</p>
-      </div>
-
-      <div class="section-card">
-        <h2>🗑️ 4. In-App Data Deletion &amp; Account Unlinking Policy</h2>
-        <p>In full compliance with <strong>Google Play's User Data &amp; Account Deletion Policy</strong>, users have complete control to delete all data directly inside the application at any time:</p>
+      <article class="section-card">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2>Comprehensive Disclaimers &amp; Contact</h2>
+        </div>
         <ul>
-          <li><strong>In-App 1-Tap Data Deletion:</strong> Open the app → Go to the <strong>⚙️ System (Hệ thống)</strong> tab → Tap <strong>🛡️ Privacy Policy &amp; Data Safety (Quyền riêng tư &amp; An toàn dữ liệu)</strong> → Select the <strong>🗑️ Delete Data (Xóa dữ liệu)</strong> tab → Tap <strong>"Delete All Family Data &amp; Reset App"</strong>.</li>
-          <li><strong>Unlink Google Drive:</strong> In the Google Drive sheet or Privacy dialog, tap <strong>"Sign Out / Unlink"</strong> to immediately disconnect your Google Drive account. You may also delete your backup files directly from your personal Google Drive at any time.</li>
-        </ul>
-      </div>
-
-      <div class="section-card">
-        <h2>⚖️ 5. Comprehensive Disclaimers (Cultural, Astrology &amp; Non-Medical Log)</h2>
-        <ul>
-          <li><strong>Cultural &amp; Astrology Reference Disclaimer:</strong> Eastern Horoscope (Tử Vi), Pythagorean Numerology, Lunar-Solar Calendar conversions, Vietnamese Kinship Lookup, and Traditional Prayers (Văn Khấn) are provided strictly for <strong>cultural heritage preservation, educational reference, and personal entertainment</strong>. They do not constitute professional, legal, or financial advice.</li>
-          <li><strong>Medical Disclaimer (Personal Health Notes):</strong> The <em>Milestones &amp; Health Log</em> (recording height, weight, blood type, blood pressure notes, and checkup reminders) functions strictly as a <strong>personal family notebook</strong>. This application is <strong>NOT a medical device</strong> and does not provide medical diagnosis, treatment, or clinical advice. Always consult a qualified healthcare professional for medical concerns.</li>
+          <li><strong>Cultural &amp; Astrology Reference Disclaimer:</strong> Eastern Horoscope (Tử Vi), Pythagorean Numerology, Lunar-Solar Calendar conversions, Vietnamese Kinship Lookup, and Traditional Prayers (Văn Khấn) are provided strictly for <strong>cultural heritage preservation, educational reference, and personal entertainment</strong>. They do not constitute legal, financial, or investment advice.</li>
+          <li><strong>Medical Disclaimer (Personal Health Notes):</strong> The <em>Milestones &amp; Health Log</em> (recording height, weight, reference BMI, blood type, blood pressure notes, and checkup reminders) functions strictly as a <strong>personal family notebook</strong>. This app is <strong>NOT a medical device</strong> and provides no medical diagnosis or clinical advice. Always consult a qualified physician for medical questions.</li>
+          <li><strong>User Backup Responsibility:</strong> Since data is kept locally on your device for privacy, please remember to export a <code>.JSON</code> backup or sync to your personal Google Drive before switching phones or factory-resetting your device.</li>
         </ul>
         <div class="callout callout-gold">
-          📌 Support &amp; Privacy Contact: <strong>nghiaha200@gmail.com</strong>.
+          <strong>Privacy &amp; Support Contact (CraftbugVN):</strong><br />
+          Official Email: <a href="mailto:support@craftbugvn.io.vn">support@craftbugvn.io.vn</a> &nbsp;•&nbsp;
+          Developer Email: <a href="mailto:nghiaha200@gmail.com">nghiaha200@gmail.com</a> &nbsp;•&nbsp;
+          Homepage: <a href="https://craftbugvn.io.vn/">craftbugvn.io.vn</a>
         </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2027 <strong>CraftbugVN</strong> (Aquarius19 Studio) • com.giadinh.nhatky.play</p>
+      <div class="footer-links">
+        <a href="https://craftbugvn.io.vn/">Trang chủ Studio</a>
+        <a href="https://craftbugvn.io.vn/nhatkycuacon-privacy/">Bảo mật Nhật Ký Của Con</a>
+        <a href="https://craftbugvn.io.vn/tinhhoamenhly-privacy/">Bảo mật Tinh Hoa Mệnh Lý</a>
+        <a href="https://craftbugvn.io.vn/app-ads.txt">app-ads.txt</a>
       </div>
     </div>
-
-    <div class="footer">
-      © 2026 Nhật Ký Gia Đình &amp; Gia Phả 5 Đời (com.giadinh.nhatky.play) • All Rights Reserved.
-    </div>
-  </div>
+  </footer>
 
   <script>
-    function switchLang(lang) {
-      const vi = document.getElementById('content-vi');
-      const en = document.getElementById('content-en');
-      const btnVi = document.getElementById('btn-vi');
-      const btnEn = document.getElementById('btn-en');
-      if (lang === 'en') {
-        vi.classList.add('hidden');
-        en.classList.remove('hidden');
-        btnVi.classList.remove('active');
-        btnEn.classList.add('active');
-      } else {
-        en.classList.add('hidden');
-        vi.classList.remove('hidden');
-        btnEn.classList.remove('active');
-        btnVi.classList.add('active');
-      }
+    const root = document.documentElement;
+    function setLang(lang) {
+      const isEn = lang === "en";
+      root.setAttribute("lang", isEn ? "en" : "vi");
+      document.getElementById("content-vi").classList.toggle("hidden", isEn);
+      document.getElementById("content-en").classList.toggle("hidden", !isEn);
+      document.getElementById("btn-vi").classList.toggle("active", !isEn);
+      document.getElementById("btn-en").classList.toggle("active", isEn);
+      document.getElementById("backLabel").textContent = isEn ? "Studio Home" : "Trang chủ";
+      localStorage.setItem("craftbug_lang", isEn ? "en" : "vi");
     }
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const icon = document.getElementById("themeIcon");
+      if (theme === "light") {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      }
+      localStorage.setItem("craftbug_theme", theme);
+    }
+    setTheme(localStorage.getItem("craftbug_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+    setLang(localStorage.getItem("craftbug_lang") || "vi");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
   </script>
 </body>
 </html>
